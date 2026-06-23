@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Youdao Notes GrideaPro Exporter",
+  "version": "0.1.0",
+  "description": "Batch export Youdao Cloud Notes to GrideaPro-friendly Markdown and Word DOCX archives.",
+  "action": {
+    "default_title": "Youdao Export",
+    "default_popup": "src/popup/popup.html"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://note.youdao.com/*",
+        "https://note.youdao.com/web/*"
+      ],
+      "js": [
+        "src/shared/html_to_markdown.js",
+        "src/shared/export_utils.js",
+        "src/shared/zip_writer.js",
+        "src/shared/docx_writer.js",
+        "src/content/youdao_api.js",
+        "src/content/exporter.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://note.youdao.com/*"
+  ],
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "scripting",
+    "storage"
+  ]
+}

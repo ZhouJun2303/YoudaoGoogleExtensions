@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Youdao Export</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>有道笔记导出</h1>
+        <p>导出为 GrideaPro Markdown + Word DOCX ZIP</p>
+      </header>
+
+      <section class="status-card">
+        <div class="status-line">
+          <span id="statusDot" class="dot"></span>
+          <span id="statusText">等待检测登录状态</span>
+        </div>
+        <progress id="progressBar" value="0" max="100"></progress>
+        <p id="progressText">尚未开始</p>
+      </section>
+
+      <section class="actions">
+        <button id="checkButton" type="button">检测登录状态</button>
+        <button id="exportButton" type="button" class="primary">开始导出</button>
+        <button id="cancelButton" type="button" disabled>取消</button>
+      </section>
+
+      <section class="options">
+        <h2>导出设置</h2>
+        <ul>
+          <li>范围：我的文件夹全部文章</li>
+          <li>格式：Markdown + DOCX</li>
+          <li>图片：下载到 assets/ 并本地引用</li>
+          <li>日期：date=创建时间，updated=更新时间</li>
+        </ul>
+      </section>
+
+      <section class="logs">
+        <div class="logs-header">
+          <h2>日志</h2>
+          <div class="log-actions">
+            <button id="copyLogButton" type="button">复制日志</button>
+            <button id="clearLogButton" type="button">清空</button>
+          </div>
+        </div>
+        <pre id="logBox"></pre>
+      </section>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
